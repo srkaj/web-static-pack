@@ -116,15 +116,15 @@ where
 
         // check for possible `ETag`
         // if `ETag` exists and matches current file, return 304
-        if let Some(etag_request) = headers.get(header::IF_NONE_MATCH)
-            && etag_request.as_bytes() == file.etag().as_bytes()
-        {
-            let response = ResponseBuilder::new()
-                .status(StatusCode::NOT_MODIFIED)
-                .header(header::ETAG, file.etag()) // https://stackoverflow.com/a/4226409/1658328
-                .body(Body::empty())
-                .unwrap();
-            return Ok(response);
+        if let Some(etag_request) = headers.get(header::IF_NONE_MATCH) {
+            if etag_request.as_bytes() == file.etag().as_bytes() {
+                let response = ResponseBuilder::new()
+                    .status(StatusCode::NOT_MODIFIED)
+                    .header(header::ETAG, file.etag()) // https://stackoverflow.com/a/4226409/1658328
+                    .body(Body::empty())
+                    .unwrap();
+                return Ok(response);
+            }
         };
 
         // resolve content and content-encoding header

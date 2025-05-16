@@ -175,25 +175,26 @@ impl<'c> ContentContentEncoding<'c> {
         });
 
         // gzip
-        if encoding_accepted.gzip
-            && let Some(content_gzip) = file.content_gzip()
-            && content_gzip.len() <= best.get_mut().content.len()
-        {
-            best.set(ContentContentEncoding {
-                content: content_gzip,
-                content_encoding: HeaderValue::from_static("gzip"),
-            });
+        if encoding_accepted.gzip {
+            if let Some(content_gzip) = file.content_gzip() {
+                if content_gzip.len() <= best.get_mut().content.len() {
+                    best.set(ContentContentEncoding {
+                        content: content_gzip,
+                        content_encoding: HeaderValue::from_static("gzip"),
+                    });
+                }
+            }
         }
-
         // brotli
-        if encoding_accepted.brotli
-            && let Some(content_brotli) = file.content_brotli()
-            && content_brotli.len() <= best.get_mut().content.len()
-        {
-            best.set(ContentContentEncoding {
-                content: content_brotli,
-                content_encoding: HeaderValue::from_static("br"),
-            });
+        if encoding_accepted.brotli {
+            if let Some(content_brotli) = file.content_brotli() {
+                if content_brotli.len() <= best.get_mut().content.len() {
+                    best.set(ContentContentEncoding {
+                        content: content_brotli,
+                        content_encoding: HeaderValue::from_static("br"),
+                    });
+                }
+            }
         }
 
         best.into_inner()
